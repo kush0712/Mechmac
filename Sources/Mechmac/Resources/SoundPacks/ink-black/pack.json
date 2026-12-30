@@ -1,0 +1,70 @@
+{
+  "id": "ink-black",
+  "name": "Gateron Ink Black",
+  "subtitle": "Deep thocky linear (real recording)",
+  "switchType": "Linear",
+  "author": "tplai (kbsim)",
+  "license": "MIT",
+  "zones": {
+    "alpha": {
+      "down_medium": [
+        "samples/alpha_down_1.wav",
+        "samples/alpha_down_2.wav",
+        "samples/alpha_down_3.wav",
+        "samples/alpha_down_4.wav",
+        "samples/alpha_down_5.wav"
+      ],
+      "up": [
+        "samples/alpha_up_1.wav"
+      ]
+    },
+    "space": {
+      "down_medium": [
+        "samples/space_down_1.wav"
+      ],
+      "up": [
+        "samples/space_up_1.wav"
+      ]
+    },
+    "enter": {
+      "down_medium": [
+        "samples/enter_down_1.wav"
+      ],
+      "up": [
+        "samples/enter_up_1.wav"
+      ]
+    },
+    "backspace": {
+      "down_medium": [
+        "samples/backspace_down_1.wav"
+      ],
+      "up": [
+        "samples/backspace_up_1.wav"
+      ]
+    },
+    "modifier": {
+      "down_medium": [
+        "samples/modifier_down_1.wav",
+        "samples/modifier_down_2.wav",
+        "samples/modifier_down_3.wav",
+        "samples/modifier_down_4.wav",
+        "samples/modifier_down_5.wav"
+      ],
+      "up": [
+        "samples/modifier_up_1.wav"
+      ]
+    },
+    "function": {
+      "down_medium": [
+        "samples/function_down_1.wav",
+        "samples/function_down_2.wav",
+        "samples/function_down_3.wav",
+        "samples/function_down_4.wav",
+        "samples/function_down_5.wav"
+      ],
+      "up": [
+        "samples/function_up_1.wav"
+      ]
+    }
+  }
+}

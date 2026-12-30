@@ -1,0 +1,9 @@
+.build/
+build/
+.agents/
+.swiftpm/
+.DS_Store
+*.xcuserstate
+__pycache__/
+*.pyc
+Packaging/AppIcon.iconset/
