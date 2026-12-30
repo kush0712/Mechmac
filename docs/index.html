@@ -3,99 +3,423 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mechmac — Force-Aware Mechanical Keyboard Audio & Haptics for MacBook</title>
+  <title>Mechmac — Mechanical Keyboard Sound for MacBook</title>
   <style>
     :root {
       --bg: #0b0d0f;
       --surface: #121518;
-      --border: #22282d;
-      --text: #f2f5f7;
-      --muted: #909aa4;
+      --surface-hover: #171b1f;
+      --line: #1e2328;
+      --text: #f1f4f6;
+      --muted: #8b959f;
       --accent: #44d62c;
+      --accent-ink: #061204;
     }
+
     * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", sans-serif;
+
+    ::selection {
+      background: rgba(68, 214, 44, 0.24);
+      color: var(--text);
+    }
+
+    html {
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
-    .wrap { max-width: 820px; margin: 0 auto; padding: 64px 24px; }
-    h1 { font-size: 2.5rem; letter-spacing: -0.03em; margin: 0 0 12px; }
-    .lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 28px; }
-    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 40px; }
-    .btn {
-      display: inline-block; padding: 12px 20px; border-radius: 10px;
-      text-decoration: none; font-weight: 600; font-size: 0.95rem;
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
     }
-    .btn-primary { background: var(--accent); color: #080a0c; }
-    .btn-secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; margin-bottom: 40px; }
-    .card {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 18px;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .card h3 { margin: 0 0 6px; font-size: 1rem; }
-    .card p { margin: 0; color: var(--muted); font-size: 0.9rem; }
-    .box {
-      background: var(--surface); border: 1px solid var(--border);
-      border-radius: 12px; padding: 20px; margin-bottom: 24px;
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 4px;
     }
+
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2rem, 4.5vw, 2.85rem);
+      font-weight: 650;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 18ch;
+    }
+
+    .lead {
+      margin: 0 0 32px;
+      font-size: 1.075rem;
+      color: var(--muted);
+      max-width: 54ch;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-weight: 600;
+      font-size: 0.9375rem;
+      padding: 11px 20px;
+      border-radius: 8px;
+      transition: opacity 150ms ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-weight: 500;
+      font-size: 0.9375rem;
+      padding: 10px 18px;
+      border-radius: 8px;
+      transition: background-color 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-hover);
+    }
+
+    .meta {
+      margin-top: 16px;
+      font-size: 0.8125rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Sections */
+    section {
+      padding: 48px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h2 {
+      margin: 0 0 24px;
+      font-size: 1.15rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--text);
+    }
+
+    /* Hairline editorial list (no card boxes) */
+    .spec-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .spec-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 16px;
+      padding: 16px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .spec-row:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .spec-title {
+      font-weight: 500;
+      font-size: 0.9375rem;
+      color: var(--text);
+    }
+
+    .spec-desc {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    /* Switch roster */
+    .switch-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .switch-item {
+      padding: 14px 12px 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .switch-name {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .switch-type {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Install steps */
+    .steps {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      counter-reset: step;
+    }
+
+    .steps li {
+      counter-increment: step;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 12px;
+      padding: 12px 0;
+      font-size: 0.9375rem;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+    }
+
+    .steps li:last-child {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .steps li::before {
+      content: counter(step);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding-top: 3px;
+    }
+
+    .steps strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
     code {
-      background: #090b0e; padding: 2px 6px; border-radius: 5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.88em;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.85em;
+      color: var(--text);
+      background: var(--surface);
+      padding: 2px 6px;
+      border-radius: 4px;
     }
-    pre {
-      background: #090b0e; padding: 12px 14px; border-radius: 8px;
-      overflow-x: auto; border: 1px solid var(--border);
+
+    .cmd-row {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .cmd-row code {
+      background: none;
+      padding: 0;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .copy-btn:hover {
+      color: var(--text);
+      border-color: #313942;
+    }
+
+    footer {
+      padding: 32px 0 56px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 0.8125rem;
+      color: var(--muted);
+    }
+
+    footer a:hover {
+      color: var(--text);
+    }
+
+    @media (max-width: 620px) {
+      .hero { padding: 48px 0 40px; }
+      .spec-row { grid-template-columns: 1fr; gap: 4px; }
+      .switch-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>Mechmac</h1>
-    <p class="lead">
-      Free, open-source macOS menu bar app that gives your MacBook ultra-low-latency mechanical keyboard sound,
-      Apple Silicon typing-force dynamics, and experimental trackpad haptics.
-    </p>
+  <div class="container">
+    <header>
+      <a class="brand" href="#">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Mechmac</span>
+      </a>
+      <nav class="nav-links" aria-label="Links">
+        <a href="#install">Install</a>
+        <a href="https://github.com/kush0712/Mechmac/releases/latest">Releases</a>
+        <a href="https://github.com/kush0712/Mechmac">GitHub</a>
+      </nav>
+    </header>
 
-    <div class="cta-row">
-      <a class="btn btn-primary" href="https://github.com/kush0712/Mechmac/releases/latest">Download Mechmac.dmg (Free)</a>
-      <a class="btn btn-secondary" href="https://github.com/kush0712/Mechmac">View Source on GitHub (MIT)</a>
-    </div>
+    <main>
+      <section class="hero">
+        <h1>Mechanical keyboard sound for your MacBook.</h1>
+        <p class="lead">
+          Nine real recorded switch profiles, typing-force response on Apple Silicon, and an optional trackpad tap. Free, lightweight, and open-source.
+        </p>
+        <div class="actions">
+          <a class="btn-primary" href="https://github.com/kush0712/Mechmac/releases/latest/download/Mechmac.dmg">Download Mechmac.dmg</a>
+          <a class="btn-secondary" href="https://github.com/kush0712/Mechmac">Source Code</a>
+        </div>
+        <p class="meta">v1.0 · Apple Silicon · macOS 14 or newer · MIT License</p>
+      </section>
 
-    <div class="grid">
-      <div class="card">
-        <h3>Sub-3 ms Audio Buffer</h3>
-        <p>Lock-free C11 32-voice mixer running directly inside CoreAudio at 128 frames / 48 kHz with separate press &amp; release samples.</p>
-      </div>
-      <div class="card">
-        <h3>Force-Aware (Apple Silicon)</h3>
-        <p>Reads the MacBook's internal 800 Hz motion sensor to match louder or softer mechanical strikes to how hard you type.</p>
-      </div>
-      <div class="card">
-        <h3>Optional Trackpad Buzz</h3>
-        <p>Experimental Force Touch Taptic Engine pulse + speaker 82 Hz chassis thump, both individually toggleable.</p>
-      </div>
-      <div class="card">
-        <h3>Zero Telemetry</h3>
-        <p>Uses a listen-only event tap solely to pick sound samples in RAM. Pauses automatically in password fields.</p>
-      </div>
-    </div>
+      <section>
+        <h2>How it feels</h2>
+        <div class="spec-list">
+          <div class="spec-row">
+            <div class="spec-title">Instant playback</div>
+            <p class="spec-desc">Plays separate key-press and key-release recordings directly from memory with under 3 ms audio buffering.</p>
+          </div>
+          <div class="spec-row">
+            <div class="spec-title">Reacts to typing force</div>
+            <p class="spec-desc">Reads your MacBook's internal motion sensor so gentle taps stay quiet and heavy keystrokes sound sharper.</p>
+          </div>
+          <div class="spec-row">
+            <div class="spec-title">Optional trackpad tap</div>
+            <p class="spec-desc">Off by default. Adds a subtle Force Touch vibration felt through the trackpad and lower palm rest.</p>
+          </div>
+          <div class="spec-row">
+            <div class="spec-title">Private by design</div>
+            <p class="spec-desc">Only checks which key was pressed to pick a sound. Pauses automatically in password fields and makes zero network calls.</p>
+          </div>
+        </div>
+      </section>
 
-    <div class="box">
-      <h3>First-Launch Instructions (Free / Unnotarized Build)</h3>
-      <p>Because Mechmac is 100% free without Apple's $99/year Developer Program notarization, macOS blocks the first launch by default:</p>
-      <ol>
-        <li>Open <code>Mechmac.dmg</code> and drag <strong>Mechmac.app</strong> to <strong>Applications</strong>.</li>
-        <li>Double-click <strong>Mechmac</strong>, then click <strong>Done</strong> on the warning dialog.</li>
-        <li>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong>.</li>
-        <li>When prompted, grant <strong>Input Monitoring</strong> so Mechmac can hear keystrokes across apps.</li>
-      </ol>
-      <p>Or install via your personal Homebrew tap with zero Gatekeeper prompt:</p>
-      <pre><code>brew install --no-quarantine kush0712/tap/mechmac</code></pre>
-    </div>
+      <section>
+        <h2>Included switch recordings</h2>
+        <div class="switch-grid">
+          <div class="switch-item"><span class="switch-name">Holy Panda</span><span class="switch-type">Tactile</span></div>
+          <div class="switch-item"><span class="switch-name">Gateron Ink Black</span><span class="switch-type">Linear</span></div>
+          <div class="switch-item"><span class="switch-name">Durock Alpaca</span><span class="switch-type">Linear</span></div>
+          <div class="switch-item"><span class="switch-name">NovelKeys Cream</span><span class="switch-type">Linear</span></div>
+          <div class="switch-item"><span class="switch-name">Kailh Box Navy</span><span class="switch-type">Clicky</span></div>
+          <div class="switch-item"><span class="switch-name">Cherry MX Blue PBT</span><span class="switch-type">Clicky</span></div>
+          <div class="switch-item"><span class="switch-name">Cherry MX Brown PBT</span><span class="switch-type">Tactile</span></div>
+          <div class="switch-item"><span class="switch-name">Topre</span><span class="switch-type">Electro-capacitive</span></div>
+          <div class="switch-item"><span class="switch-name">IBM Buckling Spring</span><span class="switch-type">Buckling spring</span></div>
+        </div>
+        <p class="meta">You can also import any custom Mechvibes sound pack folder in Preferences.</p>
+      </section>
+
+      <section id="install">
+        <h2>First launch</h2>
+        <ol class="steps">
+          <li><span>Open <code>Mechmac.dmg</code> and drag <strong>Mechmac</strong> into <strong>Applications</strong>.</span></li>
+          <li><span>Double-click <strong>Mechmac</strong> and click <strong>Done</strong> on Apple's warning (because Mechmac is free without Apple's paid $99/yr notarization).</span></li>
+          <li><span>Open <strong>System Settings → Privacy &amp; Security</strong>, scroll down, and click <strong>Open Anyway</strong>.</span></li>
+          <li><span>Click <strong>Open Settings</strong> inside Mechmac and enable <strong>Input Monitoring</strong> so it can hear your typing across apps.</span></li>
+        </ol>
+
+        <div class="cmd-row">
+          <code id="brew-cmd">brew install --no-quarantine kush0712/tap/mechmac</code>
+          <button class="copy-btn" type="button" onclick="navigator.clipboard.writeText(document.getElementById('brew-cmd').textContent); this.textContent='Copied'; setTimeout(()=>this.textContent='Copy', 1500);">Copy</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>Mechmac · MIT License</span>
+      <span><a href="https://github.com/kush0712/Mechmac/blob/main/CREDITS.md">Sound pack credits</a></span>
+    </footer>
   </div>
 </body>
 </html>
